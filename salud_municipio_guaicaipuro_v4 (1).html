@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>+ Salud | Municipio Guaicaipuro</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome para iconos institucionales y médicos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            turquesa: {
+              DEFAULT: '#0d9488',
+              dark: '#0f766e',
+              deep: '#115e59',
+              light: '#2dd4bf',
+            },
+            vagua: {
+              DEFAULT: '#20c997',
+              soft: '#e6fcf5',
+            },
+            vclaro: {
+              DEFAULT: '#4ade80',
+              soft: '#f0fdf4',
+            },
+            rosado: {
+              DEFAULT: '#ec4899',
+              dark: '#db2777',
+              soft: '#fdf2f8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Animación de cintillo superior (ticker) */
+    @keyframes ticker {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .animate-ticker {
+      display: inline-block;
+      white-space: nowrap;
+      animation: ticker 32s linear infinite;
+    }
+    .animate-ticker:hover {
+      animation-play-state: paused;
+    }
+    /* Transiciones suaves para el carrusel */
+    .slide-fade {
+      transition: opacity 0.6s ease-in-out;
+    }
+    /* Desplazamiento suave */
+    html {
+      scroll-behavior: smooth;
+    }
+    /* Animación de brillo y rebote interactivo para botones */
+    .btn-interactive {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .btn-interactive::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+    }
+    .btn-interactive:hover::after {
+      left: 140%;
+    }
+    .btn-interactive:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 24px -6px rgba(13, 148, 136, 0.35);
+    }
+    .btn-interactive:active {
+      transform: translateY(0px) scale(0.96);
+    }
+    /* Ocultar barra de scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-emerald-50/40 text-slate-900 font-sans antialiased overflow-x-hidden">
+
+  <!-- 1. CINTILLO / BARRA SUPERIOR DE NOTICIAS ("LO ÚLTIMO") -->
+  <div class="bg-gradient-to-r from-teal-800 via-teal-700 to-emerald-700 text-white text-xs sm:text-sm py-2 px-4 overflow-hidden flex items-center gap-3 border-b border-teal-900">
+    <span class="bg-pink-500 text-white font-extrabold px-2.5 py-0.5 rounded-full text-[11px] uppercase tracking-wider shrink-0 flex items-center gap-1.5 shadow-sm">
+      <i class="fa-solid fa-bolt"></i> LO ÚLTIMO
+    </span>
+    <div class="overflow-hidden flex-1 relative">
+      <div class="animate-ticker font-medium">
+        • Nueva jornada de atención integral y despistaje en la parroquia Los Teques este fin de semana &nbsp;&nbsp;|&nbsp;&nbsp;
+        • Reactivadas las consultas de Traumatología, Fisiatría y Ecografía en la red municipal + Salud &nbsp;&nbsp;|&nbsp;&nbsp;
+        • Atención prioritaria y sin colas para adultos mayores en el área de Geriatría &nbsp;&nbsp;|&nbsp;&nbsp;
+        • Cobertura garantizada en las 7 parroquias del Municipio Guaicaipuro.
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. HEADER INSTITUCIONAL -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-teal-100 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        <!-- Logotipo SVG Inline: +SALUD GUAICAIPURO -->
+        <a href="#inicio" class="flex items-center gap-3 shrink-0 group transition hover:scale-105">
+          <svg width="215" height="48" viewBox="0 0 215 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-11 w-auto">
+            <!-- Cruz verde turquesa con toque rosado -->
+            <rect x="4" y="15" width="32" height="10" rx="3" fill="#0d9488"/>
+            <rect x="15" y="4" width="10" height="32" rx="3" fill="#0d9488"/>
+            <circle cx="20" cy="20" r="3" fill="#f472b6"/>
+            <!-- Texto SALUD -->
+            <text x="44" y="29" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="27" fill="#0f766e" letter-spacing="-0.5">SALUD</text>
+            <!-- Texto GUAICAIPURO -->
+            <text x="44" y="43" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="13.5" fill="#ec4899" letter-spacing="1.4">GUAICAIPURO</text>
+          </svg>
+        </a>
+
+        <!-- Menú Desktop -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="#inicio" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-teal-700 hover:bg-teal-50 transition-all hover:-translate-y-0.5">Inicio</a>
+          <a href="#servicios" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-teal-700 hover:bg-teal-50 transition-all hover:-translate-y-0.5">Servicios</a>
+          <a href="#quienes-somos" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-teal-700 hover:bg-teal-50 transition-all hover:-translate-y-0.5">¿Quiénes Somos?</a>
+          <a href="#directorios" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-teal-700 hover:bg-teal-50 transition-all hover:-translate-y-0.5">Directorios</a>
+          <a href="#noticias" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-teal-700 hover:bg-teal-50 transition-all hover:-translate-y-0.5">Noticias</a>
+        </nav>
+
+        <!-- Botón CTA y Menú Móvil -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="#solicitar-cita" onclick="focusEspecialidades()" class="btn-interactive inline-flex items-center gap-2 bg-gradient-to-r from-teal-600 to-emerald-500 hover:from-pink-500 hover:to-rose-500 text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span class="hidden sm:inline">Solicitar Cita</span>
+            <span class="sm:hidden">Cita</span>
+          </a>
+          <button type="button" onclick="toggleMobileMenu()" class="btn-interactive md:hidden p-2.5 rounded-xl text-teal-800 bg-teal-50 hover:bg-teal-100 border border-teal-200" aria-label="Abrir menú">
+            <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-teal-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <a href="#inicio" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition">Inicio</a>
+      <a href="#servicios" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition">Servicios</a>
+      <a href="#quienes-somos" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition">¿Quiénes Somos?</a>
+      <a href="#directorios" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition">Directorios</a>
+      <a href="#noticias" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition">Noticias</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- 3. CARRUSEL HERO PRINCIPAL -->
+    <section class="relative bg-teal-950 overflow-hidden">
+      <div id="hero-carousel" class="relative h-[430px] sm:h-[460px] lg:h-[500px] w-full">
+        <!-- Diapositiva 1: Verde Turquesa a Verde Agua -->
+        <div class="carousel-slide absolute inset-0 slide-fade opacity-100 z-10 flex items-center bg-gradient-to-br from-teal-900 via-teal-700 to-emerald-500">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 text-white space-y-5">
+              <span class="inline-flex items-center gap-2 bg-pink-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider shadow-md">
+                <i class="fa-solid fa-star"></i> Servicio Activo en Línea
+              </span>
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight">
+                Atención médica especializada para todo Guaicaipuro
+              </h1>
+              <p class="text-teal-50 text-sm sm:text-base max-w-2xl leading-relaxed">
+                Agenda tu cita en cualquiera de nuestras 10 especialidades clínicas de forma rápida y segura. Al confirmar, tu solicitud se envía directo a nuestra sala de recepción por WhatsApp para asignarte el ambulatorio, día y hora.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <a href="#solicitar-cita" onclick="focusEspecialidades()" class="btn-interactive bg-white text-teal-800 hover:bg-pink-500 hover:text-white font-extrabold text-sm px-6 py-3.5 rounded-xl shadow-lg flex items-center gap-2">
+                  Iniciar Solicitud de Cita <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="https://wa.me/584142836815" target="_blank" class="btn-interactive bg-emerald-400 hover:bg-emerald-300 text-teal-950 font-extrabold text-sm px-6 py-3.5 rounded-xl shadow-lg flex items-center gap-2">
+                  <i class="fa-brands fa-whatsapp text-lg"></i> Sala de Recepción
+                </a>
+              </div>
+            </div>
+            <div class="hidden lg:flex lg:col-span-5 justify-end">
+              <div class="float-slow w-80 h-80 rounded-3xl bg-white/15 backdrop-blur-md border border-white/30 p-6 flex flex-col justify-between shadow-2xl">
+                <div class="flex items-center justify-between">
+                  <span class="w-12 h-12 rounded-2xl bg-pink-400 text-white flex items-center justify-center text-2xl shadow">
+                    <i class="fa-solid fa-stethoscope"></i>
+                  </span>
+                  <span class="text-xs font-bold bg-emerald-300 text-teal-950 px-3 py-1 rounded-full shadow-sm">10 Especialidades</span>
+                </div>
+                <div class="text-white">
+                  <p class="text-xs uppercase tracking-wider text-teal-100 font-bold mb-1">Red Municipal + Salud</p>
+                  <p class="text-2xl font-extrabold">7 Parroquias Conectadas</p>
+                  <p class="text-xs text-teal-50 mt-2">Los Teques, Cecilio Acosta, San Pedro, Paracotos, El Jarillo, Altagracia y Tácata.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diapositiva 2: Verde Agua + Toques Rosados -->
+        <div class="carousel-slide absolute inset-0 slide-fade opacity-0 z-0 flex items-center bg-gradient-to-br from-teal-800 via-cyan-700 to-pink-600">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 text-white space-y-5">
+              <span class="inline-flex items-center gap-2 bg-emerald-300 text-teal-950 text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider shadow">
+                <i class="fa-solid fa-hospital-user"></i> Reactivación Clínica
+              </span>
+              <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight">
+                Reactivadas consultas de Ecografía, Fisiatría y Traumatología
+              </h2>
+              <p class="text-teal-50 text-sm sm:text-base max-w-2xl leading-relaxed">
+                Fortalecemos la atención diagnóstica y terapéutica en el municipio con nuevos turnos de primera vez y consultas sucesivas de control.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <a href="#solicitar-cita" onclick="selectSpecialty('ECOGRAFÍA')" class="btn-interactive bg-white text-teal-800 hover:bg-pink-100 font-extrabold text-sm px-6 py-3.5 rounded-xl shadow-lg flex items-center gap-2">
+                  Pedir cita de Ecografía <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+            <div class="hidden lg:flex lg:col-span-5 justify-end">
+              <div class="float-slow w-80 h-80 rounded-3xl bg-white/15 backdrop-blur-md border border-white/30 p-6 flex flex-col justify-between shadow-2xl">
+                <span class="w-12 h-12 rounded-2xl bg-emerald-300 text-teal-950 flex items-center justify-center text-2xl shadow">
+                  <i class="fa-solid fa-notes-medical"></i>
+                </span>
+                <div class="text-white">
+                  <p class="text-xs uppercase tracking-wider text-pink-200 font-bold mb-1">Diagnóstico Oportuno</p>
+                  <p class="text-2xl font-extrabold">Sin intermediarios ni gestores</p>
+                  <p class="text-xs text-teal-50 mt-2">Regístrate directamente con tu cédula de identidad y número de contacto.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diapositiva 3: Verde Claro a Turquesa -->
+        <div class="carousel-slide absolute inset-0 slide-fade opacity-0 z-0 flex items-center bg-gradient-to-br from-emerald-800 via-emerald-600 to-teal-500">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 text-white space-y-5">
+              <span class="inline-flex items-center gap-2 bg-pink-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider shadow">
+                <i class="fa-solid fa-heart-pulse"></i> Jornadas Comunitarias
+              </span>
+              <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight">
+                Atención prioritaria para Adultos Mayores y Pediatría
+              </h2>
+              <p class="text-emerald-50 text-sm sm:text-base max-w-2xl leading-relaxed">
+                Llevamos salud integral a las familias de Guaicaipuro con jornadas semanales de despistaje, geriatría, medicina general y control infantil.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <a href="#solicitar-cita" onclick="selectSpecialty('GERIATRÍA')" class="btn-interactive bg-white text-emerald-800 hover:bg-pink-500 hover:text-white font-extrabold text-sm px-6 py-3.5 rounded-xl shadow-lg flex items-center gap-2">
+                  Agendar Geriatría <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+            <div class="hidden lg:flex lg:col-span-5 justify-end">
+              <div class="float-slow w-80 h-80 rounded-3xl bg-white/15 backdrop-blur-md border border-white/30 p-6 flex flex-col justify-between shadow-2xl">
+                <span class="w-12 h-12 rounded-2xl bg-pink-400 text-white flex items-center justify-center text-2xl shadow">
+                  <i class="fa-solid fa-hand-holding-medical"></i>
+                </span>
+                <div class="text-white">
+                  <p class="text-xs uppercase tracking-wider text-emerald-100 font-bold mb-1">Compromiso Social</p>
+                  <p class="text-2xl font-extrabold">Lunes a Viernes</p>
+                  <p class="text-xs text-emerald-50 mt-2">Recepción digital activa de 8:00 a.m. a 4:00 p.m. en todo el municipio.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controles del Carrusel -->
+      <button onclick="prevSlide()" class="btn-interactive absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-teal-950/40 hover:bg-pink-500 text-white flex items-center justify-center backdrop-blur-sm border border-white/20" aria-label="Anterior">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button onclick="nextSlide()" class="btn-interactive absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-teal-950/40 hover:bg-pink-500 text-white flex items-center justify-center backdrop-blur-sm border border-white/20" aria-label="Siguiente">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <!-- Indicadores -->
+      <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex gap-2.5">
+        <button onclick="goToSlide(0)" class="carousel-dot w-8 h-2.5 rounded-full bg-pink-400 transition-all"></button>
+        <button onclick="goToSlide(1)" class="carousel-dot w-2.5 h-2.5 rounded-full bg-white/60 hover:bg-white transition-all"></button>
+        <button onclick="goToSlide(2)" class="carousel-dot w-2.5 h-2.5 rounded-full bg-white/60 hover:bg-white transition-all"></button>
+      </div>
+    </section>
+
+    <!-- 4. BARRA DE ACCESOS RÁPIDOS DESTACADOS -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7 relative z-30">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="#solicitar-cita" onclick="focusEspecialidades()" class="btn-interactive bg-white rounded-2xl p-5 shadow-xl border-l-8 border-teal-500 flex items-center justify-between gap-4 group">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl shrink-0 group-hover:bg-teal-600 group-hover:text-white transition-colors">
+              <i class="fa-solid fa-calendar-plus"></i>
+            </div>
+            <div>
+              <span class="text-[11px] font-extrabold text-teal-700 uppercase tracking-wider">Acceso Directo</span>
+              <h3 class="text-lg font-extrabold text-slate-900">Solicitar Cita Médica</h3>
+              <p class="text-xs text-slate-500">10 especialidades disponibles en línea</p>
+            </div>
+          </div>
+          <span class="w-10 h-10 rounded-full bg-teal-50 group-hover:bg-pink-500 group-hover:text-white flex items-center justify-center text-teal-700 transition-colors shrink-0">
+            <i class="fa-solid fa-arrow-right"></i>
+          </span>
+        </a>
+
+        <a href="https://wa.me/584142836815" target="_blank" class="btn-interactive bg-white rounded-2xl p-5 shadow-xl border-l-8 border-pink-500 flex items-center justify-between gap-4 group">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-2xl shrink-0 group-hover:bg-pink-500 group-hover:text-white transition-colors">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <div>
+              <span class="text-[11px] font-extrabold text-pink-600 uppercase tracking-wider">Atención Directa</span>
+              <h3 class="text-lg font-extrabold text-slate-900">Sala de Recepción</h3>
+              <p class="text-xs text-slate-500">WhatsApp: 0414-2836815</p>
+            </div>
+          </div>
+          <span class="w-10 h-10 rounded-full bg-pink-50 group-hover:bg-emerald-500 group-hover:text-white flex items-center justify-center text-pink-600 transition-colors shrink-0">
+            <i class="fa-solid fa-arrow-right"></i>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. BLOQUE DE 4 TARJETAS DE SERVICIOS POR PÚBLICO / MÓDULO -->
+    <section id="servicios" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-pink-600">Plataforma Institucional</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-teal-950 mt-1">Servicios por Área y Público</h2>
+        <p class="text-sm text-slate-600 mt-2">Accede de forma organizada a los módulos de atención, trámites y red ambulatoria del Municipio Guaicaipuro.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Tarjeta 1: Verde Turquesa -->
+        <div class="bg-white rounded-2xl border border-teal-100 border-t-4 border-t-teal-600 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-laptop-medical"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-slate-900 mb-2">Citas en Línea</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Agenda consultas en nuestras 10 especialidades: Medicina General, Interna, Pediatría, Ginecología, Ecografía, Enfermería, Traumatología, Fisiatría, Psicología y Geriatría.
+            </p>
+          </div>
+          <a href="#solicitar-cita" onclick="focusEspecialidades()" class="btn-interactive inline-flex items-center justify-between text-sm font-bold text-teal-700 bg-teal-50 hover:bg-teal-600 hover:text-white px-4 py-2.5 rounded-xl mt-2">
+            <span>Ir a Especialidades</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Tarjeta 2: Rosado -->
+        <div class="bg-white rounded-2xl border border-pink-100 border-t-4 border-t-pink-500 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-pink-50 text-pink-500 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-slate-900 mb-2">Ciudadanos / Pacientes</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Conoce nuestra misión, visión, los recaudos obligatorios el día de tu consulta y el paso a paso de asignación en la red municipal.
+            </p>
+          </div>
+          <a href="#quienes-somos" class="btn-interactive inline-flex items-center justify-between text-sm font-bold text-pink-600 bg-pink-50 hover:bg-pink-500 hover:text-white px-4 py-2.5 rounded-xl mt-2">
+            <span>Ver Requisitos</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Tarjeta 3: Verde Claro -->
+        <div class="bg-white rounded-2xl border border-emerald-100 border-t-4 border-t-emerald-400 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-500 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-person-cane"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-slate-900 mb-2">Adultos Mayores y Control</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Atención preferencial en Geriatría, Medicina Interna, citas sucesivas de control y seguimiento continuo para nuestros abuelos.
+            </p>
+          </div>
+          <a href="#solicitar-cita" onclick="selectSpecialty('GERIATRÍA')" class="btn-interactive inline-flex items-center justify-between text-sm font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-500 hover:text-white px-4 py-2.5 rounded-xl mt-2">
+            <span>Agendar Geriatría</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Tarjeta 4: Verde Agua -->
+        <div class="bg-white rounded-2xl border border-cyan-100 border-t-4 border-t-cyan-400 p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <h3 class="font-extrabold text-lg text-slate-900 mb-2">Red Municipal y Parroquias</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Cobertura activa en las 7 parroquias: Los Teques, Altagracia de la Montaña, Cecilio Acosta, El Jarillo, Paracotos, San Pedro y Tácata.
+            </p>
+          </div>
+          <a href="#directorios" class="btn-interactive inline-flex items-center justify-between text-sm font-bold text-cyan-700 bg-cyan-50 hover:bg-cyan-500 hover:text-white px-4 py-2.5 rounded-xl mt-2">
+            <span>Ver Directorios</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FORMULARIO COMPLETO DE SOLICITUD DE CITA MÉDICA -->
+    <section id="solicitar-cita" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="bg-white rounded-3xl shadow-xl border border-teal-100 overflow-hidden">
+        <!-- Cabecera del módulo -->
+        <div class="bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-500 text-white px-6 sm:px-8 py-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-pink-200">Módulo Principal de Registro</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-0.5">Solicitud de Cita Médica en Línea</h2>
+            <p class="text-sm text-teal-50 mt-1">1. Selecciona tu especialidad &nbsp;•&nbsp; 2. Completa tus datos &nbsp;•&nbsp; 3. Envío automático a recepción vía WhatsApp</p>
+          </div>
+          <div id="selected-spec-badge" class="bg-pink-500 text-white px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm shadow-md">
+            ESPECIALIDAD: MEDICINA GENERAL
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Columna Izquierda: 10 Especialidades -->
+          <div class="lg:col-span-5">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-teal-800 mb-4 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-teal-600 text-white flex items-center justify-center text-xs">1</span> Seleccione la Especialidad Médica
+            </h3>
+            <div id="specialties-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+              <!-- Generado dinámicamente por JS -->
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Formulario Completo -->
+          <div class="lg:col-span-7 bg-gradient-to-b from-teal-50/60 to-pink-50/30 rounded-2xl p-5 sm:p-7 border border-teal-100">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-teal-800 mb-5 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-pink-500 text-white flex items-center justify-center text-xs">2</span> Datos del Paciente
+            </h3>
+
+            <form id="appointment-form" onsubmit="submitForm(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-teal-900 uppercase mb-1.5" for="paciente-nombre">Nombre y Apellido</label>
+                  <input type="text" id="paciente-nombre" required placeholder="Primer nombre y apellido" class="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 bg-white text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-teal-900 uppercase mb-1.5" for="paciente-cedula">Cédula de Identidad</label>
+                  <input type="text" id="paciente-cedula" required placeholder="Ej. 18234567" class="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 bg-white text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-teal-900 uppercase mb-1.5" for="fecha-nac">Fecha de Nacimiento</label>
+                  <input type="date" id="fecha-nac" required onchange="calcularEdad()" class="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 bg-white text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-teal-900 uppercase mb-1.5" for="edad-input">Edad (Años)</label>
+                  <input type="number" id="edad-input" required placeholder="Cálculo automático" min="0" max="120" class="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 bg-white text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition">
+                </div>
+              </div>
+
+              <div>
+                <span class="block text-xs font-bold text-teal-900 uppercase mb-1.5">Género</span>
+                <div class="grid grid-cols-2 gap-3" id="gender-group">
+                  <label class="gender-option btn-interactive flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-teal-200 bg-white cursor-pointer text-sm font-bold text-slate-700 hover:border-pink-400" onclick="selectGender(this)">
+                    <input type="radio" name="genero" value="FEMENINO" required class="hidden">
+                    <i class="fa-solid fa-venus text-pink-500"></i>
+                    <span>FEMENINO</span>
+                  </label>
+                  <label class="gender-option btn-interactive flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-teal-200 bg-white cursor-pointer text-sm font-bold text-slate-700 hover:border-teal-500" onclick="selectGender(this)">
+                    <input type="radio" name="genero" value="MASCULINO" class="hidden">
+                    <i class="fa-solid fa-mars text-teal-600"></i>
+                    <span>MASCULINO</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-teal-900 uppercase mb-1.5" for="parroquia-select">Parroquia</label>
+                  <select id="parroquia-select" required class="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 bg-white text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition">
+                    <option value="">Seleccione su parroquia</option>
+                    <option>Los Teques</option>
+                    <option>Altagracia de la Montaña</option>
+                    <option>Cecilio Acosta</option>
+                    <option>El Jarillo</option>
+                    <option>Paracotos</option>
+                    <option>San Pedro de los Altos</option>
+                    <option>Tácata</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-teal-900 uppercase mb-1.5" for="sector-input">Sector / Comunidad</label>
+                  <input type="text" id="sector-input" required placeholder="Ingrese su sector" class="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 bg-white text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-teal-900 uppercase mb-1.5" for="telefono-num">Teléfono de Contacto</label>
+                  <div class="grid grid-cols-3 gap-2">
+                    <select id="telefono-codigo" required class="col-span-1 px-2 py-2.5 rounded-xl border border-teal-200 bg-white text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none">
+                      <option value="">Cód.</option>
+                      <option>0412</option>
+                      <option>0414</option>
+                      <option>0424</option>
+                      <option>0416</option>
+                      <option>0426</option>
+                    </select>
+                    <input type="tel" id="telefono-num" required placeholder="1234567" maxlength="7" class="col-span-2 px-3.5 py-2.5 rounded-xl border border-teal-200 bg-white text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none">
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-teal-900 uppercase mb-1.5" for="modalidad-select">Modalidad de Consulta</label>
+                  <select id="modalidad-select" required class="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 bg-white text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition">
+                    <option value="">Seleccione Modalidad</option>
+                    <option>Primera vez</option>
+                    <option>Consulta sucesiva / Control</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-interactive w-full bg-gradient-to-r from-teal-600 via-emerald-500 to-teal-500 hover:from-pink-500 hover:to-rose-500 text-white font-extrabold text-sm py-4 rounded-xl shadow-lg flex items-center justify-center gap-2.5 mt-2">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                CONFIRMAR Y SOLICITAR CITA MÉDICA
+              </button>
+
+              <!-- Resumen de confirmación con botón directo a WhatsApp -->
+              <div id="confirm-summary" class="hidden mt-4 p-5 rounded-xl bg-emerald-50 border-2 border-emerald-400 text-sm text-slate-800 leading-relaxed"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN ¿QUIÉNES SOMOS? -->
+    <section id="quienes-somos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-teal-100 shadow-sm hover:shadow-lg transition">
+          <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-lg mb-3">
+            <i class="fa-solid fa-bullseye"></i>
+          </div>
+          <h3 class="text-lg font-extrabold text-teal-950 mb-2">Misión</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Brindar atención médica integral, oportuna y de calidad a toda la población del Municipio Guaicaipuro, acercando servicios especializados a cada parroquia a través de la red +Salud Guaicaipuro.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-pink-100 shadow-sm hover:shadow-lg transition">
+          <div class="w-11 h-11 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg mb-3">
+            <i class="fa-solid fa-eye"></i>
+          </div>
+          <h3 class="text-lg font-extrabold text-teal-950 mb-2">Visión</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Consolidarnos como el sistema de atención médica municipal referente en eficiencia, humanismo y tecnología, garantizando el acceso equitativo a la salud para todas las familias.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-emerald-100 shadow-sm hover:shadow-lg transition">
+          <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg mb-3">
+            <i class="fa-solid fa-clipboard-check"></i>
+          </div>
+          <h3 class="text-lg font-extrabold text-teal-950 mb-2">Recaudos para su Cita</h3>
+          <ul class="text-sm text-slate-600 space-y-1.5 list-disc pl-4">
+            <li>Cédula de identidad laminada (o partida de nacimiento para menores).</li>
+            <li>Órdenes médicas o estudios previos si posee.</li>
+            <li>Asistir 15 minutos antes de la hora asignada.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. DIRECTORIOS RÁPIDOS Y UBICACIÓN DE AMBULATORIOS -->
+    <section id="directorios" class="bg-gradient-to-r from-teal-800 via-teal-700 to-emerald-700 text-white py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/25 rounded-2xl p-5 flex items-center gap-4 hover:bg-white/20 transition hover:-translate-y-1">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-300 text-teal-950 flex items-center justify-center text-2xl shrink-0 shadow">
+              <i class="fa-solid fa-hospital"></i>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-base">Ambulatorios y Centros</h3>
+              <p class="text-xs text-teal-50 mt-1">Consulta la ubicación y referencia de cada centro asistencial por parroquia.</p>
+            </div>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-sm border border-white/25 rounded-2xl p-5 flex items-center gap-4 hover:bg-white/20 transition hover:-translate-y-1">
+            <div class="w-14 h-14 rounded-2xl bg-pink-400 text-white flex items-center justify-center text-2xl shrink-0 shadow">
+              <i class="fa-solid fa-pills"></i>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-base">Farmacias Comunitarias</h3>
+              <p class="text-xs text-teal-50 mt-1">Orientación y retiro de medicamentos esenciales según indicación médica.</p>
+            </div>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-sm border border-white/25 rounded-2xl p-5 flex items-center justify-between gap-3 hover:bg-white/20 transition hover:-translate-y-1">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-cyan-300 text-teal-950 flex items-center justify-center text-2xl shrink-0 shadow">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <div>
+                <h3 class="font-extrabold text-base">Atención al Ciudadano</h3>
+                <p class="text-xs text-teal-50 mt-1">Lun-Vie: 8:00 a.m. a 4:00 p.m.</p>
+                <p class="text-xs text-pink-200 font-bold mt-0.5">0414-2836815</p>
+              </div>
+            </div>
+            <a href="https://wa.me/584142836815" target="_blank" class="btn-interactive bg-white text-teal-800 hover:bg-pink-500 hover:text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shrink-0 shadow">
+              Escribir
+            </a>
+          </div>
+        </div>
+
+        <!-- Directorio Detallado de Ubicación por Ambulatorio / Centro -->
+        <div class="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-teal-100">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-pink-600">Red Asistencial Guaicaipuro</span>
+              <h3 class="text-2xl font-black text-teal-950 mt-1">Ubicación de Ambulatorios y Centros</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Filtra por parroquia o busca por nombre o sector para ubicar el ambulatorio más cercano.
+              </p>
+            </div>
+            <div class="w-full lg:w-80 relative">
+              <i class="fa-solid fa-magnifying-glass text-teal-600 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
+              <input type="text" id="ambulatorio-search" oninput="renderAmbulatorios()" placeholder="Buscar ambulatorio, calle o sector..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-teal-200 bg-teal-50/40 text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition">
+            </div>
+          </div>
+
+          <!-- Filtros por Parroquia -->
+          <div id="parroquia-filter-tabs" class="flex flex-wrap gap-2 mb-6">
+            <!-- Renderizado dinámicamente por JS -->
+          </div>
+
+          <!-- Grid de Ambulatorios -->
+          <div id="ambulatorios-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Renderizado dinámicamente por JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SALA DE PRENSA / ÚLTIMAS NOTICIAS -->
+    <section id="noticias" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-pink-600">Sala de Prensa</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-teal-950 mt-1">Últimas Noticias de Salud</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <span id="news-updated-badge" class="text-xs font-semibold text-teal-700 bg-teal-100 px-3 py-1.5 rounded-full">Actualizado: Diciembre 2026</span>
+          <button type="button" onclick="openAdminAuthModal()" class="btn-interactive inline-flex items-center gap-2 text-xs font-extrabold bg-gradient-to-r from-teal-700 to-emerald-600 hover:from-pink-500 hover:to-rose-500 text-white px-4 py-2 rounded-xl shadow">
+            <i class="fa-solid fa-lock"></i> Editar Noticias
+          </button>
+        </div>
+      </div>
+
+      <div id="news-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Renderizado dinámicamente por JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER INSTITUCIONAL -->
+  <footer class="bg-teal-950 text-teal-100 pt-14 pb-8 border-t-4 border-pink-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-teal-800/80">
+        <!-- Col 1: Logo SVG + Descripción -->
+        <div class="space-y-4">
+          <svg width="210" height="72" viewBox="0 0 210 72" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-16 w-auto">
+            <rect x="6" y="18" width="12" height="32" rx="2" fill="#2dd4bf"/>
+            <rect x="20" y="6" width="14" height="44" rx="2" fill="#ec4899"/>
+            <rect x="36" y="22" width="10" height="28" rx="2" fill="#4ade80"/>
+            <rect x="48" y="14" width="12" height="36" rx="2" fill="#0d9488"/>
+            <path d="M4 54 C24 46, 44 46, 62 54" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/>
+            <path d="M4 60 C24 52, 44 52, 62 60" stroke="#f472b6" stroke-width="3" stroke-linecap="round"/>
+            <text x="72" y="34" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="16" fill="#ffffff" letter-spacing="0.4">GUAICAIPURO</text>
+            <text x="72" y="51" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="11" fill="#99f6e4" letter-spacing="1.6">CIUDAD CAPITAL</text>
+          </svg>
+          <p class="text-xs text-teal-200 leading-relaxed">
+            Sistema municipal de atención médica <strong class="text-white">+ Salud Guaicaipuro</strong>. Acercando salud integral y especializada a las 7 parroquias de nuestro municipio.
+          </p>
+        </div>
+
+        <!-- Col 2: Enlaces Rápidos -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Enlaces Rápidos</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#inicio" class="hover:text-pink-400 transition">Inicio</a></li>
+            <li><a href="#solicitar-cita" class="hover:text-pink-400 transition">Solicitar Cita Médica</a></li>
+            <li><a href="#quienes-somos" class="hover:text-pink-400 transition">¿Quiénes Somos?</a></li>
+            <li><a href="#directorios" class="hover:text-pink-400 transition">Directorios</a></li>
+            <li><a href="#noticias" class="hover:text-pink-400 transition">Sala de Prensa</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Sede y Contacto -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Sede Principal</h4>
+          <ul class="space-y-3 text-sm text-teal-200">
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-location-dot text-pink-400 mt-1"></i>
+              <span>Los Teques, Municipio Guaicaipuro, Estado Miranda.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-clock text-emerald-400 mt-1"></i>
+              <span>Lunes a Viernes: 8:00 a.m. - 4:00 p.m.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fa-brands fa-whatsapp text-teal-300 mt-1"></i>
+              <span>Sala de Recepción: <strong class="text-white">0414-2836815</strong></span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Redes Sociales -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Redes Sociales</h4>
+          <div class="grid grid-cols-2 gap-2.5">
+            <a href="#" class="btn-interactive flex items-center gap-2 bg-teal-900 hover:bg-pink-500 border border-teal-800 px-3 py-2.5 rounded-xl text-xs font-semibold text-white">
+              <i class="fa-brands fa-instagram text-sm"></i> Instagram
+            </a>
+            <a href="#" class="btn-interactive flex items-center gap-2 bg-teal-900 hover:bg-teal-600 border border-teal-800 px-3 py-2.5 rounded-xl text-xs font-semibold text-white">
+              <i class="fa-brands fa-facebook text-sm"></i> Facebook
+            </a>
+            <a href="#" class="btn-interactive flex items-center gap-2 bg-teal-900 hover:bg-emerald-500 border border-teal-800 px-3 py-2.5 rounded-xl text-xs font-semibold text-white">
+              <i class="fa-brands fa-tiktok text-sm"></i> TikTok
+            </a>
+            <a href="#" class="btn-interactive flex items-center gap-2 bg-teal-900 hover:bg-cyan-500 border border-teal-800 px-3 py-2.5 rounded-xl text-xs font-semibold text-white">
+              <i class="fa-brands fa-telegram text-sm"></i> Telegram
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center text-xs text-teal-300/80">
+        © 2026 <strong class="text-white">+ Salud | Municipio Guaicaipuro</strong>. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE ACCESO AUTORIZADO (CÓDIGO SECRETO: adminsalud) -->
+  <div id="admin-auth-modal" class="hidden fixed inset-0 z-50 bg-teal-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden border border-teal-100">
+      <div class="bg-gradient-to-r from-teal-800 via-teal-700 to-emerald-600 text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-pink-500 text-white flex items-center justify-center shadow">
+            <i class="fa-solid fa-shield-halved"></i>
+          </span>
+          <div>
+            <h3 class="font-extrabold text-base leading-tight">Acceso Autorizado</h3>
+            <p class="text-[11px] text-teal-100">Edición diaria de Sala de Prensa</p>
+          </div>
+        </div>
+        <button onclick="closeAdminAuthModal()" class="text-white/80 hover:text-white text-2xl leading-none" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <form onsubmit="verifySecretCode(event)" class="p-6 space-y-4">
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Esta función es exclusiva para personal autorizado. Ingrese el <strong>código secreto</strong> para desbloquear el editor de noticias.
+        </p>
+        <div>
+          <label for="secret-code-input" class="block text-xs font-extrabold uppercase text-teal-900 mb-1.5">Código Secreto</label>
+          <div class="relative">
+            <input type="password" id="secret-code-input" required placeholder="Ingrese el código de acceso" autocomplete="off" class="w-full px-4 py-3 pr-11 rounded-xl border border-teal-200 bg-teal-50/40 text-sm font-semibold focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition">
+            <button type="button" onclick="toggleSecretVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-teal-700 hover:text-pink-600 p-1" aria-label="Mostrar u ocultar código">
+              <i class="fa-solid fa-eye" id="secret-eye-icon"></i>
+            </button>
+          </div>
+          <p id="auth-error-msg" class="hidden text-xs font-bold text-pink-600 mt-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-exclamation"></i> Código incorrecto. Acceso denegado.
+          </p>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeAdminAuthModal()" class="btn-interactive px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200">
+            Cancelar
+          </button>
+          <button type="submit" class="btn-interactive px-5 py-2.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-teal-600 to-emerald-500 hover:from-pink-500 hover:to-rose-500 shadow flex items-center gap-2">
+            <i class="fa-solid fa-unlock-keyhole"></i> Validar Acceso
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PANEL EDITOR DE NOTICIAS (SOLO TRAS VALIDAR CÓDIGO) -->
+  <div id="news-editor-modal" class="hidden fixed inset-0 z-50 bg-teal-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-3xl w-full shadow-2xl overflow-hidden border border-teal-100 my-auto">
+      <div class="bg-gradient-to-r from-teal-800 via-teal-700 to-emerald-600 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-emerald-400 text-teal-950 flex items-center justify-center font-black shadow">
+            <i class="fa-solid fa-pen-to-square"></i>
+          </span>
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-pink-200">Sesión Autorizada Activa</span>
+            <h3 class="font-black text-lg leading-tight">Editor Diario de Noticias</h3>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="lockAdminSession()" class="btn-interactive text-xs font-bold bg-pink-500 hover:bg-pink-600 text-white px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+            <i class="fa-solid fa-lock"></i> Bloquear
+          </button>
+          <button onclick="closeNewsEditorModal()" class="text-white/80 hover:text-white text-2xl leading-none px-1" aria-label="Cerrar">&times;</button>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+        <!-- Selector de cuál de las 3 tarjetas editar -->
+        <div>
+          <span class="block text-xs font-extrabold uppercase text-teal-900 mb-2">Seleccione la noticia a editar hoy</span>
+          <div class="grid grid-cols-3 gap-2.5" id="editor-slot-tabs">
+            <button type="button" onclick="switchEditorSlot(0)" class="editor-slot-btn btn-interactive py-2.5 px-3 rounded-xl text-xs font-extrabold border transition">Noticia 1</button>
+            <button type="button" onclick="switchEditorSlot(1)" class="editor-slot-btn btn-interactive py-2.5 px-3 rounded-xl text-xs font-extrabold border transition">Noticia 2</button>
+            <button type="button" onclick="switchEditorSlot(2)" class="editor-slot-btn btn-interactive py-2.5 px-3 rounded-xl text-xs font-extrabold border transition">Noticia 3</button>
+          </div>
+        </div>
+
+        <form id="news-editor-form" onsubmit="saveNewsChanges(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="edit-news-category" class="block text-xs font-bold text-teal-900 uppercase mb-1">Categoría</label>
+              <input type="text" id="edit-news-category" required placeholder="Ej. Jornadas" class="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 text-sm focus:ring-2 focus:ring-teal-500 outline-none">
+            </div>
+            <div>
+              <label for="edit-news-date" class="block text-xs font-bold text-teal-900 uppercase mb-1">Fecha Visible</label>
+              <input type="text" id="edit-news-date" required placeholder="Ej. 18 Dic 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 text-sm focus:ring-2 focus:ring-teal-500 outline-none">
+            </div>
+            <div>
+              <label for="edit-news-theme" class="block text-xs font-bold text-teal-900 uppercase mb-1">Estilo de Tarjeta</label>
+              <select id="edit-news-theme" class="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 bg-white text-sm focus:ring-2 focus:ring-teal-500 outline-none">
+                <option value="teal">Verde Turquesa / Esmeralda</option>
+                <option value="pink">Rosado / Coral</option>
+                <option value="cyan">Verde Agua / Turquesa</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="edit-news-title" class="block text-xs font-bold text-teal-900 uppercase mb-1">Título de la Noticia</label>
+            <input type="text" id="edit-news-title" required placeholder="Título principal" class="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 text-sm font-semibold focus:ring-2 focus:ring-teal-500 outline-none">
+          </div>
+
+          <div>
+            <label for="edit-news-summary" class="block text-xs font-bold text-teal-900 uppercase mb-1">Resumen en la Tarjeta</label>
+            <textarea id="edit-news-summary" rows="2" required placeholder="Texto breve que aparece en la tarjeta..." class="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 text-sm focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
+          </div>
+
+          <div>
+            <label for="edit-news-body" class="block text-xs font-bold text-teal-900 uppercase mb-1">Artículo Completo (Modal "Leer Artículo")</label>
+            <textarea id="edit-news-body" rows="4" required placeholder="Redacción completa de la noticia..." class="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 text-sm focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-teal-100">
+            <button type="button" onclick="resetDefaultNews()" class="btn-interactive text-xs font-bold text-pink-600 bg-pink-50 hover:bg-pink-500 hover:text-white px-3.5 py-2.5 rounded-xl flex items-center gap-1.5">
+              <i class="fa-solid fa-rotate-left"></i> Restaurar Originales
+            </button>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="downloadUpdatedHTML()" class="btn-interactive text-xs font-extrabold text-teal-800 bg-emerald-100 hover:bg-emerald-400 hover:text-teal-950 px-4 py-2.5 rounded-xl flex items-center gap-1.5">
+                <i class="fa-solid fa-download"></i> Descargar HTML Actualizado
+              </button>
+              <button type="submit" class="btn-interactive text-xs font-extrabold text-white bg-gradient-to-r from-teal-600 to-emerald-500 hover:from-pink-500 hover:to-rose-500 px-5 py-2.5 rounded-xl shadow flex items-center gap-1.5">
+                <i class="fa-solid fa-floppy-disk"></i> Guardar Cambios
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+    <!-- MODAL PARA LEER NOTICIAS -->
+  <div id="news-modal" class="hidden fixed inset-0 z-50 bg-teal-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="bg-gradient-to-r from-teal-700 to-emerald-500 text-white px-6 py-4 flex items-center justify-between">
+        <span id="modal-category" class="text-xs font-extrabold uppercase tracking-wider text-pink-200">Noticia</span>
+        <button onclick="closeNewsModal()" class="text-white/80 hover:text-white text-2xl leading-none" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="p-6 space-y-3">
+        <p id="modal-date" class="text-xs text-slate-400 font-semibold"></p>
+        <h3 id="modal-title" class="text-xl font-black text-teal-950"></h3>
+        <p id="modal-body" class="text-sm text-slate-600 leading-relaxed"></p>
+        <div class="pt-4 text-right">
+          <button onclick="closeNewsModal()" class="btn-interactive bg-teal-600 hover:bg-pink-500 text-white text-sm font-bold px-5 py-2.5 rounded-xl">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. BOTÓN FLOTANTE Y CHATBOT "ASISTENTE +SALUD" -->
+  <div class="fixed bottom-5 right-5 z-40">
+    <!-- Ventana del chat -->
+    <div id="chat-window" class="hidden mb-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-teal-100 overflow-hidden">
+      <div class="bg-gradient-to-r from-teal-700 to-emerald-500 text-white px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-pink-500 text-white flex items-center justify-center font-black text-sm shadow">+</div>
+          <div>
+            <p class="text-sm font-extrabold leading-tight">Asistente +Salud</p>
+            <p class="text-[11px] text-teal-50">Respuestas automáticas en línea</p>
+          </div>
+        </div>
+        <button onclick="toggleChat()" class="text-white/80 hover:text-white text-xl">&times;</button>
+      </div>
+
+      <div id="chat-messages" class="p-4 h-64 overflow-y-auto space-y-3 bg-teal-50/40 text-xs sm:text-sm">
+        <div class="bg-white border border-teal-100 rounded-xl rounded-tl-none p-3 text-slate-700 shadow-sm">
+          ¡Hola! Soy el asistente virtual de <strong>+ Salud Guaicaipuro</strong>. ¿En qué te puedo ayudar hoy?
+        </div>
+      </div>
+
+      <!-- Respuestas rápidas predefinidas -->
+      <div class="p-3 bg-white border-t border-teal-100 flex flex-wrap gap-1.5">
+        <button onclick="askBot('cita')" class="btn-interactive text-[11px] font-bold bg-teal-50 hover:bg-teal-600 hover:text-white text-teal-800 px-2.5 py-1.5 rounded-lg">¿Cómo pido una cita?</button>
+        <button onclick="askBot('especialidades')" class="btn-interactive text-[11px] font-bold bg-pink-50 hover:bg-pink-500 hover:text-white text-pink-700 px-2.5 py-1.5 rounded-lg">Especialidades disponibles</button>
+        <button onclick="askBot('ubicacion')" class="btn-interactive text-[11px] font-bold bg-emerald-50 hover:bg-emerald-500 hover:text-white text-emerald-800 px-2.5 py-1.5 rounded-lg">Ubicación y Parroquias</button>
+        <button onclick="askBot('horario')" class="btn-interactive text-[11px] font-bold bg-cyan-50 hover:bg-cyan-500 hover:text-white text-cyan-800 px-2.5 py-1.5 rounded-lg">Horario de atención</button>
+      </div>
+    </div>
+
+    <!-- Botón flotante -->
+    <button onclick="toggleChat()" class="btn-interactive float-slow ml-auto flex items-center gap-2.5 bg-gradient-to-r from-teal-600 to-pink-500 text-white font-extrabold text-sm px-5 py-3.5 rounded-full shadow-2xl">
+      <i class="fa-solid fa-comments text-lg"></i>
+      <span class="hidden sm:inline">Asistente +Salud</span>
+    </button>
+  </div>
+
+  <!-- NOTIFICACIÓN TOAST -->
+  <div id="toast" class="hidden fixed bottom-6 left-6 z-50 bg-teal-950 text-white border-l-4 border-pink-500 px-5 py-3.5 rounded-xl shadow-2xl text-sm font-semibold flex items-center gap-2.5">
+    <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+    <span id="toast-text">¡Solicitud enviada con éxito!</span>
+  </div>
+
+  <script>
+    /* ---------- NÚMERO OFICIAL DE WHATSAPP DE LA SALA DE RECEPCIÓN ---------- */
+    const WHATSAPP_RECEPCION = '584142836815'; // 0414-2836815
+
+    /* ---------- MENÚ MÓVIL ---------- */
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      menu.classList.toggle('hidden');
+      if (menu.classList.contains('hidden')) {
+        icon.classList.replace('fa-xmark', 'fa-bars');
+      } else {
+        icon.classList.replace('fa-bars', 'fa-xmark');
+      }
+    }
+
+    /* ---------- CARRUSEL HERO ---------- */
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dots = document.querySelectorAll('.carousel-dot');
+    let slideInterval = setInterval(nextSlide, 6000);
+
+    function showSlide(index) {
+      slides.forEach((s, i) => {
+        s.style.opacity = i === index ? '1' : '0';
+        s.style.zIndex = i === index ? '10' : '0';
+      });
+      dots.forEach((d, i) => {
+        if (i === index) {
+          d.className = 'carousel-dot w-8 h-2.5 rounded-full bg-pink-400 transition-all';
+        } else {
+          d.className = 'carousel-dot w-2.5 h-2.5 rounded-full bg-white/60 hover:bg-white transition-all';
+        }
+      });
+      currentSlide = index;
+    }
+
+    function nextSlide() {
+      showSlide((currentSlide + 1) % slides.length);
+    }
+
+    function prevSlide() {
+      showSlide((currentSlide - 1 + slides.length) % slides.length);
+    }
+
+    function goToSlide(idx) {
+      showSlide(idx);
+      clearInterval(slideInterval);
+      slideInterval = setInterval(nextSlide, 6000);
+    }
+
+    /* ---------- 10 ESPECIALIDADES MÉDICAS ---------- */
+    const especialidades = [
+      { nombre: 'MEDICINA GENERAL', icono: 'fa-stethoscope', color: 'text-teal-700 bg-teal-100' },
+      { nombre: 'MEDICINA INTERNA', icono: 'fa-heart-pulse', color: 'text-pink-600 bg-pink-100' },
+      { nombre: 'MEDICINA PEDIATRÍA', icono: 'fa-baby', color: 'text-cyan-700 bg-cyan-100' },
+      { nombre: 'GINECOLOGÍA', icono: 'fa-person-pregnant', color: 'text-pink-600 bg-pink-100' },
+      { nombre: 'ECOGRAFÍA', icono: 'fa-display', color: 'text-teal-700 bg-teal-100' },
+      { nombre: 'ENFERMERÍA', icono: 'fa-syringe', color: 'text-emerald-700 bg-emerald-100' },
+      { nombre: 'TRAUMATOLOGÍA', icono: 'fa-bone', color: 'text-cyan-700 bg-cyan-100' },
+      { nombre: 'FISIATRÍA', icono: 'fa-wheelchair', color: 'text-emerald-700 bg-emerald-100' },
+      { nombre: 'PSICOLOGÍA', icono: 'fa-brain', color: 'text-pink-600 bg-pink-100' },
+      { nombre: 'GERIATRÍA', icono: 'fa-person-cane', color: 'text-teal-700 bg-teal-100' }
+    ];
+
+    let especialidadActual = 'MEDICINA GENERAL';
+    const specListEl = document.getElementById('specialties-list');
+
+    function renderSpecialties() {
+      specListEl.innerHTML = '';
+      especialidades.forEach(esp => {
+        const isActive = esp.nombre === especialidadActual;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectSpecialty(esp.nombre);
+        btn.className = `btn-interactive w-full flex items-center justify-between p-3 rounded-xl border text-left ${
+          isActive
+            ? 'border-teal-600 bg-gradient-to-r from-teal-50 to-emerald-50 shadow-md ring-2 ring-teal-500/40'
+            : 'border-teal-100 bg-white hover:border-pink-300 hover:bg-pink-50/40'
+        }`;
+        btn.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-lg flex items-center justify-center ${esp.color}">
+              <i class="fa-solid ${esp.icono}"></i>
+            </span>
+            <span class="text-xs sm:text-sm font-extrabold ${isActive ? 'text-teal-900' : 'text-slate-800'}">${esp.nombre}</span>
+          </div>
+          <i class="fa-solid ${isActive ? 'fa-circle-check text-pink-500 text-lg' : 'fa-chevron-right text-teal-400 text-xs'}"></i>
+        `;
+        specListEl.appendChild(btn);
+      });
+    }
+    renderSpecialties();
+
+    function selectSpecialty(name) {
+      especialidadActual = name;
+      document.getElementById('selected-spec-badge').textContent = 'ESPECIALIDAD: ' + name;
+      renderSpecialties();
+      document.getElementById('confirm-summary').classList.add('hidden');
+    }
+
+    function focusEspecialidades() {
+      setTimeout(() => {
+        const el = document.getElementById('solicitar-cita');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    }
+
+    /* ---------- LÓGICA DEL FORMULARIO + ENVÍO AUTOMÁTICO A WHATSAPP ---------- */
+    function selectGender(labelEl) {
+      document.querySelectorAll('#gender-group .gender-option').forEach(opt => {
+        opt.classList.remove('border-pink-500', 'bg-pink-50', 'ring-2', 'ring-pink-200');
+      });
+      labelEl.classList.add('border-pink-500', 'bg-pink-50', 'ring-2', 'ring-pink-200');
+      const radio = labelEl.querySelector('input[type="radio"]');
+      if (radio) radio.checked = true;
+    }
+
+    function calcularEdad() {
+      const val = document.getElementById('fecha-nac').value;
+      if (!val) return;
+      const fecha = new Date(val);
+      const hoy = new Date();
+      let edad = hoy.getFullYear() - fecha.getFullYear();
+      const m = hoy.getMonth() - fecha.getMonth();
+      if (m < 0 || (m === 0 && hoy.getDate() < fecha.getDate())) {
+        edad--;
+      }
+      document.getElementById('edad-input').value = edad >= 0 ? edad : 0;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 4000);
+    }
+
+    function submitForm(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('paciente-nombre').value.trim();
+      const cedula = document.getElementById('paciente-cedula').value.trim();
+      const fechaNac = document.getElementById('fecha-nac').value;
+      const edad = document.getElementById('edad-input').value;
+      const generoEl = document.querySelector('input[name="genero"]:checked');
+      const genero = generoEl ? generoEl.value : 'NO ESPECIFICADO';
+      const parroquia = document.getElementById('parroquia-select').value;
+      const sector = document.getElementById('sector-input').value.trim();
+      const tel = document.getElementById('telefono-codigo').value + '-' + document.getElementById('telefono-num').value;
+      const modalidad = document.getElementById('modalidad-select').value;
+
+      const mensaje =
+        `*NUEVA SOLICITUD DE CITA MÉDICA*
+` +
+        `*+ Salud | Municipio Guaicaipuro*
+` +
+        `----------------------------
+` +
+        `*Especialidad:* ${especialidadActual}
+` +
+        `*Modalidad:* ${modalidad}
+` +
+        `*Paciente:* ${nombre}
+` +
+        `*Cédula:* ${cedula}
+` +
+        `*Fecha de Nac.:* ${fechaNac}
+` +
+        `*Edad:* ${edad} años
+` +
+        `*Género:* ${genero}
+` +
+        `*Parroquia:* ${parroquia}
+` +
+        `*Sector / Comunidad:* ${sector}
+` +
+        `*Teléfono:* ${tel}
+` +
+        `----------------------------
+` +
+        `Solicito asignación de ambulatorio, día y hora para esta consulta.`;
+
+      const whatsappURL = `https://wa.me/${WHATSAPP_RECEPCION}?text=${encodeURIComponent(mensaje)}`;
+
+      const summary = document.getElementById('confirm-summary');
+      summary.innerHTML = `
+        <div class="flex items-center gap-2 text-teal-800 font-extrabold text-base mb-2">
+          <i class="fa-solid fa-circle-check text-emerald-500"></i> ¡Solicitud Lista para Enviar a Sala!
+        </div>
+        <p><strong>Paciente:</strong> ${nombre} (C.I. ${cedula} • ${edad} años • ${genero})</p>
+        <p><strong>Especialidad:</strong> ${especialidadActual} • <strong>Modalidad:</strong> ${modalidad}</p>
+        <p><strong>Ubicación:</strong> Parroquia ${parroquia}, Sector ${sector}</p>
+        <p><strong>Teléfono de contacto:</strong> ${tel}</p>
+        <p class="text-xs text-slate-600 mt-2">
+          Se ha generado el mensaje automático para el <strong>0414-2836815</strong>. Si WhatsApp no se abrió automáticamente, pulsa el botón de abajo:
+        </p>
+        <a href="${whatsappURL}" target="_blank" rel="noopener noreferrer" class="btn-interactive mt-3 inline-flex items-center justify-center gap-2 w-full bg-gradient-to-r from-teal-600 to-emerald-500 hover:from-pink-500 hover:to-rose-500 text-white font-bold text-sm py-3 rounded-xl shadow">
+          <i class="fa-brands fa-whatsapp text-lg"></i> Enviar mensaje a Sala de Recepción (0414-2836815)
+        </a>
+      `;
+      summary.classList.remove('hidden');
+
+      window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+      showToast('¡Mensaje generado! Abriendo WhatsApp hacia 0414-2836815...');
+    }
+
+    /* ---------- SISTEMA DE NOTICIAS EDITABLE CON CÓDIGO SECRETO ---------- */
+    const CODIGO_SECRETO_ADMIN = 'adminsalud';
+    const STORAGE_KEY_NOTICIAS = 'guaicaipuro_salud_noticias_v3';
+    const STORAGE_KEY_SESSION = 'guaicaipuro_salud_admin_auth';
+
+    const DEFAULT_NOTICIAS = [
+      {
+        categoria: 'Jornadas',
+        fecha: '18 Dic 2026',
+        fechaLarga: '18 de Diciembre de 2026',
+        tema: 'teal',
+        icono: 'fa-kit-medical',
+        titulo: 'Más de 300 familias atendidas en jornada integral de Los Teques',
+        resumen: 'La red + Salud Guaicaipuro desplegó especialistas en medicina general, pediatría y geriatría en el casco central de la capital mirandina.',
+        cuerpo: 'La red municipal + Salud Guaicaipuro desplegó a su equipo de médicos especialistas en medicina general, pediatría, ginecología y geriatría en el casco central de Los Teques. Durante la jornada se entregaron medicamentos esenciales y se agendaron controles sucesivos directamente a través de la plataforma digital.'
+      },
+      {
+        categoria: 'Servicios',
+        fecha: '15 Dic 2026',
+        fechaLarga: '15 de Diciembre de 2026',
+        tema: 'pink',
+        icono: 'fa-heart-circle-check',
+        titulo: 'Amplían cupos en línea para Ecografía y Fisiatría',
+        resumen: 'A partir de esta semana los pacientes pueden agendar sus evaluaciones diagnósticas directamente desde el portal municipal sin hacer colas.',
+        cuerpo: 'Con el objetivo de agilizar el diagnóstico y la rehabilitación de los pacientes, el sistema en línea ahora cuenta con nuevos turnos semanales para Ecografía, Traumatología y Fisiatría. Los ciudadanos solo deben ingresar sus datos, seleccionar su parroquia y esperar la confirmación.'
+      },
+      {
+        categoria: 'Comunidad',
+        fecha: '12 Dic 2026',
+        fechaLarga: '12 de Diciembre de 2026',
+        tema: 'cyan',
+        icono: 'fa-people-group',
+        titulo: 'Plan de salud rural llega a Paracotos, El Jarillo y Tácata',
+        resumen: 'Equipos médicos móviles garantizan consultas sucesivas, control prenatal y atención a adultos mayores en las parroquias productivas.',
+        cuerpo: 'Cumpliendo con la cobertura en las 7 parroquias del Municipio Guaicaipuro, las unidades médicas móviles recorren las zonas rurales para garantizar atención prioritaria a adultos mayores, niños y mujeres embarazadas.'
+      }
+    ];
+
+    let noticiasData = loadNoticias();
+    let isAdminUnlocked = sessionStorage.getItem(STORAGE_KEY_SESSION) === 'true';
+    let activeEditorSlot = 0;
+
+    function loadNoticias() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_NOTICIAS);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length === 3) return parsed;
+        }
+      } catch (err) {}
+      return JSON.parse(JSON.stringify(DEFAULT_NOTICIAS));
+    }
+
+    function getThemeClasses(tema) {
+      if (tema === 'pink') {
+        return {
+          border: 'border-pink-100',
+          banner: 'bg-gradient-to-br from-pink-500 to-rose-400',
+          cat: 'text-pink-600',
+          btn: 'text-pink-600 bg-pink-50 hover:bg-pink-500 hover:text-white',
+          icon: 'fa-heart-circle-check'
+        };
+      }
+      if (tema === 'cyan') {
+        return {
+          border: 'border-emerald-100',
+          banner: 'bg-gradient-to-br from-cyan-500 to-teal-500',
+          cat: 'text-cyan-700',
+          btn: 'text-cyan-700 bg-cyan-50 hover:bg-cyan-500 hover:text-white',
+          icon: 'fa-people-group'
+        };
+      }
+      return {
+        border: 'border-teal-100',
+        banner: 'bg-gradient-to-br from-teal-600 to-emerald-400',
+        cat: 'text-teal-700',
+        btn: 'text-teal-700 bg-teal-50 hover:bg-teal-600 hover:text-white',
+        icon: 'fa-kit-medical'
+      };
+    }
+
+    function renderNoticias() {
+      const grid = document.getElementById('news-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      noticiasData.forEach((n, idx) => {
+        const th = getThemeClasses(n.tema);
+        const article = document.createElement('article');
+        article.className = `bg-white rounded-2xl border ${th.border} overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col`;
+        article.innerHTML = `
+          <div class="h-44 ${th.banner} flex items-center justify-center text-white text-5xl">
+            <i class="fa-solid ${n.icono || th.icon}"></i>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs mb-2">
+                <span class="font-bold ${th.cat} uppercase">${escapeHtml(n.categoria)}</span>
+                <span class="text-slate-400">${escapeHtml(n.fecha)}</span>
+              </div>
+              <h3 class="font-extrabold text-slate-900 text-base mb-2 leading-snug">
+                ${escapeHtml(n.titulo)}
+              </h3>
+              <p class="text-sm text-slate-600 line-clamp-3">
+                ${escapeHtml(n.resumen)}
+              </p>
+            </div>
+            <button onclick="openNewsModal(${idx})" class="btn-interactive mt-4 inline-flex items-center justify-center gap-2 text-sm font-bold ${th.btn} px-4 py-2.5 rounded-xl">
+              Leer Artículo <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        `;
+        grid.appendChild(article);
+      });
+
+      const badge = document.getElementById('news-updated-badge');
+      if (badge && noticiasData[0]) {
+        badge.textContent = 'Actualizado: ' + noticiasData[0].fecha;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function openNewsModal(idx) {
+      const n = noticiasData[idx];
+      if (!n) return;
+      document.getElementById('modal-category').textContent = n.categoria;
+      document.getElementById('modal-date').textContent = n.fechaLarga || n.fecha;
+      document.getElementById('modal-title').textContent = n.titulo;
+      document.getElementById('modal-body').textContent = n.cuerpo;
+      document.getElementById('news-modal').classList.remove('hidden');
+    }
+
+    function closeNewsModal() {
+      document.getElementById('news-modal').classList.add('hidden');
+    }
+
+    /* ---------- AUTENTICACIÓN CON CÓDIGO SECRETO (adminsalud) ---------- */
+    function openAdminAuthModal() {
+      if (isAdminUnlocked) {
+        openNewsEditorModal();
+        return;
+      }
+      document.getElementById('secret-code-input').value = '';
+      document.getElementById('auth-error-msg').classList.add('hidden');
+      document.getElementById('admin-auth-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('secret-code-input').focus(), 100);
+    }
+
+    function closeAdminAuthModal() {
+      document.getElementById('admin-auth-modal').classList.add('hidden');
+    }
+
+    function toggleSecretVisibility() {
+      const input = document.getElementById('secret-code-input');
+      const icon = document.getElementById('secret-eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+      }
+    }
+
+    function verifySecretCode(e) {
+      e.preventDefault();
+      const entered = document.getElementById('secret-code-input').value.trim();
+      if (entered === CODIGO_SECRETO_ADMIN) {
+        isAdminUnlocked = true;
+        sessionStorage.setItem(STORAGE_KEY_SESSION, 'true');
+        closeAdminAuthModal();
+        openNewsEditorModal();
+        showToast('Acceso autorizado. Editor de noticias desbloqueado.');
+      } else {
+        document.getElementById('auth-error-msg').classList.remove('hidden');
+      }
+    }
+
+    function lockAdminSession() {
+      isAdminUnlocked = false;
+      sessionStorage.removeItem(STORAGE_KEY_SESSION);
+      closeNewsEditorModal();
+      showToast('Sesión de edición bloqueada.');
+    }
+
+    function openNewsEditorModal() {
+      if (!isAdminUnlocked) {
+        openAdminAuthModal();
+        return;
+      }
+      switchEditorSlot(activeEditorSlot);
+      document.getElementById('news-editor-modal').classList.remove('hidden');
+    }
+
+    function closeNewsEditorModal() {
+      document.getElementById('news-editor-modal').classList.add('hidden');
+    }
+
+    function switchEditorSlot(slotIdx) {
+      activeEditorSlot = slotIdx;
+      const tabs = document.querySelectorAll('.editor-slot-btn');
+      tabs.forEach((btn, i) => {
+        if (i === slotIdx) {
+          btn.className = 'editor-slot-btn btn-interactive py-2.5 px-3 rounded-xl text-xs font-extrabold border border-teal-600 bg-gradient-to-r from-teal-600 to-emerald-500 text-white shadow';
+        } else {
+          btn.className = 'editor-slot-btn btn-interactive py-2.5 px-3 rounded-xl text-xs font-extrabold border border-teal-200 bg-teal-50/50 text-teal-900 hover:bg-teal-100';
+        }
+      });
+
+      const n = noticiasData[slotIdx];
+      document.getElementById('edit-news-category').value = n.categoria;
+      document.getElementById('edit-news-date').value = n.fecha;
+      document.getElementById('edit-news-theme').value = n.tema || 'teal';
+      document.getElementById('edit-news-title').value = n.titulo;
+      document.getElementById('edit-news-summary').value = n.resumen;
+      document.getElementById('edit-news-body').value = n.cuerpo;
+    }
+
+    function saveNewsChanges(e) {
+      e.preventDefault();
+      if (!isAdminUnlocked) {
+        openAdminAuthModal();
+        return;
+      }
+      const categoria = document.getElementById('edit-news-category').value.trim();
+      const fecha = document.getElementById('edit-news-date').value.trim();
+      const tema = document.getElementById('edit-news-theme').value;
+      const titulo = document.getElementById('edit-news-title').value.trim();
+      const resumen = document.getElementById('edit-news-summary').value.trim();
+      const cuerpo = document.getElementById('edit-news-body').value.trim();
+
+      noticiasData[activeEditorSlot] = {
+        ...noticiasData[activeEditorSlot],
+        categoria,
+        fecha,
+        fechaLarga: fecha,
+        tema,
+        titulo,
+        resumen,
+        cuerpo
+      };
+
+      localStorage.setItem(STORAGE_KEY_NOTICIAS, JSON.stringify(noticiasData));
+      renderNoticias();
+      showToast(`Noticia ${activeEditorSlot + 1} actualizada correctamente.`);
+    }
+
+    function resetDefaultNews() {
+      if (!isAdminUnlocked) return;
+      noticiasData = JSON.parse(JSON.stringify(DEFAULT_NOTICIAS));
+      localStorage.setItem(STORAGE_KEY_NOTICIAS, JSON.stringify(noticiasData));
+      renderNoticias();
+      switchEditorSlot(activeEditorSlot);
+      showToast('Se restauraron las noticias originales.');
+    }
+
+    function downloadUpdatedHTML() {
+      if (!isAdminUnlocked) return;
+      const serialized = JSON.stringify(noticiasData, null, 6);
+      let fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'salud_municipio_guaicaipuro_actualizado.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Archivo HTML actualizado descargado.');
+    }
+
+    renderNoticias();
+
+    /* ---------- DIRECTORIO DE UBICACIÓN DE AMBULATORIOS ---------- */
+    const AMBULATORIOS_DATA = [
+      {
+        nombre: 'Puesto Asistencial El Vigía',
+        parroquia: 'Los Teques',
+        direccion: 'Av. El Liceo, sector La Línea, barrio El Vigía, Los Teques.',
+        horario: 'Atención continua / Emergencias',
+        badge: 'Emergencia y Triaje'
+      },
+      {
+        nombre: 'Centro de Especialidades Médico-Odontológico "El Vigía"',
+        parroquia: 'Los Teques',
+        direccion: 'Av. El Liceo, sector La Línea, barrio El Vigía, Los Teques.',
+        horario: 'Lun - Vie (Turnos AM / PM)',
+        badge: 'Especialidades'
+      },
+      {
+        nombre: 'Casa Amiga de la Salud - Antiguo Seminario',
+        parroquia: 'Los Teques',
+        direccion: 'Carretera Vieja de Camatagua, cerca del terminal de pasajeros (Antiguo Seminario).',
+        horario: 'Lun - Vie (Turno AM)',
+        badge: 'Red +Salud'
+      },
+      {
+        nombre: 'Ambulatorio / Centro La Mata (IAPEM)',
+        parroquia: 'Los Teques',
+        direccion: 'Calle Ezequiel Zamora, sector La Mata, Los Teques.',
+        horario: 'Lun - Vie (Turnos AM / PM)',
+        badge: 'Atención Primaria'
+      },
+      {
+        nombre: 'Casa Amiga de la Salud "Deportes Miranda"',
+        parroquia: 'Los Teques',
+        direccion: 'Av. Bermúdez, dentro del Parque Los Coquitos, Los Teques.',
+        horario: 'Lun - Vie (Turnos AM / PM)',
+        badge: 'Rehabilitación y Salud'
+      },
+      {
+        nombre: 'Casa Amiga de la Salud "Guaremal"',
+        parroquia: 'Los Teques',
+        direccion: 'Sector La Laguna / Ancianato de Guaremal, Los Teques.',
+        horario: 'Lun, Mié, Jue y Vie (Turno AM)',
+        badge: 'Atención Comunitaria'
+      },
+      {
+        nombre: 'Centro +Salud "Paracotos"',
+        parroquia: 'Paracotos',
+        direccion: 'Final calle principal de Paracotos, comunidad Los Lirios, adyacente a U.E. "Alejandrina de Lugo".',
+        horario: 'Lun - Vie (Sujeto a programación)',
+        badge: 'Parroquia Paracotos'
+      },
+      {
+        nombre: 'Centro +Salud "San Diego de los Altos"',
+        parroquia: 'Cecilio Acosta',
+        direccion: 'Sector San Diego de los Altos, parroquia Cecilio Acosta.',
+        horario: 'Atención 24/7',
+        badge: 'Cecilio Acosta'
+      },
+      {
+        nombre: 'Ambulatorio Rural "San Pedro de los Altos"',
+        parroquia: 'San Pedro de los Altos',
+        direccion: 'Casco central / vía principal de San Pedro de los Altos.',
+        horario: 'Lun - Vie (Según programación)',
+        badge: 'San Pedro'
+      },
+      {
+        nombre: 'Ambulatorio Rural "El Jarillo"',
+        parroquia: 'El Jarillo',
+        direccion: 'Vía principal / centro poblado de El Jarillo, parroquia El Jarillo.',
+        horario: 'Lun - Vie (Según programación)',
+        badge: 'El Jarillo'
+      },
+      {
+        nombre: 'Ambulatorio Rural "Altagracia de la Montaña"',
+        parroquia: 'Altagracia de la Montaña',
+        direccion: 'Sector principal de Altagracia de la Montaña.',
+        horario: 'Lun - Vie (Según programación)',
+        badge: 'Altagracia'
+      },
+      {
+        nombre: 'Ambulatorio Rural "Tácata"',
+        parroquia: 'Tácata',
+        direccion: 'Centro poblado / vía principal de Tácata, parroquia Tácata.',
+        horario: 'Lun - Vie (Según programación)',
+        badge: 'Tácata'
+      }
+    ];
+
+    const PARROQUIAS_LISTA = [
+      'Todas',
+      'Los Teques',
+      'Paracotos',
+      'Cecilio Acosta',
+      'San Pedro de los Altos',
+      'El Jarillo',
+      'Altagracia de la Montaña',
+      'Tácata'
+    ];
+
+    let parroquiaSeleccionada = 'Todas';
+
+    function renderParroquiaTabs() {
+      const container = document.getElementById('parroquia-filter-tabs');
+      if (!container) return;
+      container.innerHTML = '';
+      PARROQUIAS_LISTA.forEach(parr => {
+        const active = parr === parroquiaSeleccionada;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          parroquiaSeleccionada = parr;
+          renderParroquiaTabs();
+          renderAmbulatorios();
+        };
+        btn.className = `btn-interactive px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition ${
+          active
+            ? 'bg-gradient-to-r from-teal-600 to-emerald-500 text-white border-teal-600 shadow'
+            : 'bg-teal-50 text-teal-900 border-teal-200 hover:bg-pink-50 hover:border-pink-300 hover:text-pink-700'
+        }`;
+        btn.textContent = parr;
+        container.appendChild(btn);
+      });
+    }
+
+    function renderAmbulatorios() {
+      const grid = document.getElementById('ambulatorios-grid');
+      if (!grid) return;
+      const query = (document.getElementById('ambulatorio-search')?.value || '').trim().toLowerCase();
+
+      const filtrados = AMBULATORIOS_DATA.filter(item => {
+        const matchParroquia = parroquiaSeleccionada === 'Todas' || item.parroquia === parroquiaSeleccionada;
+        const matchTexto =
+          !query ||
+          item.nombre.toLowerCase().includes(query) ||
+          item.parroquia.toLowerCase().includes(query) ||
+          item.direccion.toLowerCase().includes(query);
+        return matchParroquia && matchTexto;
+      });
+
+      grid.innerHTML = '';
+      if (filtrados.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-8 bg-teal-50/50 rounded-2xl border border-teal-100 text-sm text-slate-600">
+            No se encontraron ambulatorios con ese criterio de búsqueda.
+          </div>
+        `;
+        return;
+      }
+
+      filtrados.forEach(item => {
+        const mapsQuery = encodeURIComponent(`${item.nombre}, ${item.parroquia}, Guaicaipuro, Miranda, Venezuela`);
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-teal-100 bg-gradient-to-b from-white to-teal-50/30 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700 bg-teal-100 px-2.5 py-1 rounded-full">
+                ${escapeHtml(item.parroquia)}
+              </span>
+              <span class="text-[11px] font-bold text-pink-600">
+                ${escapeHtml(item.badge)}
+              </span>
+            </div>
+            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base leading-snug mb-2">
+              ${escapeHtml(item.nombre)}
+            </h4>
+            <p class="text-xs text-slate-600 leading-relaxed flex items-start gap-2">
+              <i class="fa-solid fa-location-dot text-pink-500 mt-0.5 shrink-0"></i>
+              <span>${escapeHtml(item.direccion)}</span>
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-teal-100 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold text-slate-500 flex items-center gap-1.5">
+              <i class="fa-regular fa-clock text-teal-600"></i> ${escapeHtml(item.horario)}
+            </span>
+            <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-interactive inline-flex items-center gap-1.5 text-xs font-extrabold text-teal-800 hover:text-white bg-emerald-100 hover:bg-teal-600 px-3 py-1.5 rounded-lg shrink-0">
+              <i class="fa-solid fa-map-pin"></i> Ver Mapa
+            </a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    renderParroquiaTabs();
+    renderAmbulatorios();
+
+    /* ---------- CHATBOT ASISTENTE +SALUD ---------- */
+    function toggleChat() {
+      document.getElementById('chat-window').classList.toggle('hidden');
+    }
+
+    function askBot(topic) {
+      const chat = document.getElementById('chat-messages');
+      let userText = '';
+      let botReply = '';
+
+      if (topic === 'cita') {
+        userText = '¿Cómo pido una cita?';
+        botReply = 'Ve a la sección <strong>Solicitar Cita</strong>, elige una de las 10 especialidades, llena tus datos y presiona Confirmar. Se abrirá WhatsApp automáticamente hacia el <strong>0414-2836815</strong> para que te asignen ambulatorio, día y hora.';
+      } else if (topic === 'especialidades') {
+        userText = 'Especialidades disponibles';
+        botReply = 'Contamos con 10 áreas: Medicina General, Interna, Pediatría, Ginecología, Ecografía, Enfermería, Traumatología, Fisiatría, Psicología y Geriatría.';
+      } else if (topic === 'ubicacion') {
+        userText = 'Ubicación y Parroquias';
+        botReply = 'Puedes consultar la dirección de cada ambulatorio y centro asistencial en la sección <strong>Ubicación de Ambulatorios y Centros</strong> (dentro de Directorios), filtrando por las 7 parroquias de Guaicaipuro.';
+      } else if (topic === 'horario') {
+        userText = 'Horario de atención';
+        botReply = 'Nuestra recepción digital atiende de <strong>lunes a viernes de 8:00 a.m. a 4:00 p.m.</strong>';
+      }
+
+      chat.innerHTML += `
+        <div class="bg-gradient-to-r from-teal-600 to-emerald-500 text-white rounded-xl rounded-tr-none p-2.5 ml-auto max-w-[85%] shadow-sm">${userText}</div>
+        <div class="bg-white border border-teal-100 rounded-xl rounded-tl-none p-3 text-slate-700 shadow-sm max-w-[90%]">${botReply}</div>
+      `;
+      chat.scrollTop = chat.scrollHeight;
+    }
+  </script>
+</body>
+</html>
